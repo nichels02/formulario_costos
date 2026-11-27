@@ -10,7 +10,7 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 
 
-import { enviarCorreo } from './EnviarCorreo.js';
+import { enviarAExcel } from './enviarAExcel.js';
 import { EnviarCotizacion } from './EnviarCotizacion.js';
 import { agregarFormularioBD } from './agregarBD.js';
 
@@ -70,7 +70,7 @@ app.post('/accion-general', async (req, res) => {
 
         case 'enviar-formulario':
             try {
-                await enviarCorreo(datos);
+                await enviarAExcel(datos);
 
 
                 res.json({ mensaje: 'Formulario recibido' });

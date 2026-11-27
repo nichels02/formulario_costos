@@ -163,11 +163,23 @@ function Formulario() {
         //endregion
 
 
+        PrecioConGanancia: 0,
+
         PrecioBase:0,
         PrecioBaseDeServicios:0,
+        PrecioTrabajadores: 0,
+        PrecioExtras: 0,
+
+
         ListaDeSeviciosSinPrecio:[],
+
         MaterialesYProduccionExtras:[],
-        valorServiciosSinValorDichoAun:"",
+        ListaDeServiciosCotizados: [],
+        ListaDeTrabajadoresCotizados: [],
+
+        ListaCostosAdministrativos:[],
+
+        ExtraPorUrgencia:false,
         RecargoFueraDelHorario:false,
         HorasFueraDelHorario:0,
     });
@@ -182,7 +194,7 @@ function Formulario() {
 
 
 
-
+    //region  ListaAgregadoInfinito
     const agregarExtra = () => {
         setFormData(prev => ({
             ...prev,
@@ -218,7 +230,7 @@ function Formulario() {
             };
         });
     };
-
+    //endregion
 
 
 
@@ -597,7 +609,88 @@ function Formulario() {
                     {/*endregion*/}
 
 
-                    {/*region RecargoFueraDeHorario*/}
+                    {/*region Costos administrativos*/}
+                    <div
+                        className={`${styles.RecuadroPregunta} `}
+                    >
+                        <div className={styles.SeccionAreas}>
+                            <div className={styles.SubTituloRecuadro}>
+                                Costos administrativos
+                            </div>
+
+                            {formData.ListaCostosAdministrativos.map((extra, index) => (
+                                <div
+                                    key={index}
+                                    className={`${styles.RecuadroPregunta} ${styles.RecuadroGrandeActivo}`}
+                                >
+                                    <div className={styles.ContenedorHijoPrincipal}>
+                                        <div className={styles.TituloRecuadro}>
+                                            Extra {index + 1}
+                                        </div>
+                                    </div>
+
+                                    <div className={styles.ContenedorHijoSecundario}>
+
+                                        <div className={styles.InputTextAreaContenedor}>
+                                            {/* 🔹 Descripción */}
+                                            <div className={styles.SubTituloRecuadro}>
+                                                Descripción
+                                            </div>
+
+                                            <textarea
+                                                className={styles.InputTextArea}
+                                                placeholder="Describe el material o producción extra"
+                                                value={extra.Descripcion}
+                                                onChange={(e) =>
+                                                    actualizarExtra(index, "Descripcion", e.target.value)
+                                                }
+                                            />
+                                        </div>
+
+                                        <div>
+                                            {/* 🔹 Precio */}
+                                            <div className={styles.SubTituloRecuadro}>
+                                                Costo
+                                            </div>
+
+                                            <input
+                                                type="number"
+                                                className={styles.InputTextCantidad}
+                                                placeholder="0"
+                                                value={extra.Precio}
+                                                onChange={(e) =>
+                                                    actualizarExtra(index, "Precio", Number(e.target.value))
+                                                }
+                                                min={0}
+                                                step={1}
+                                            />
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            className={styles.BotonEliminar}
+                                            onClick={() => eliminarExtra(index)}
+                                        >
+                                            Eliminar
+                                        </button>
+
+                                    </div>
+                                </div>
+                            ))}
+
+                            <button
+                                type="button"
+                                className={styles.BotonAgregar}
+                                onClick={agregarExtra}
+                            >
+                                + Agregar extra
+                            </button>
+                        </div>
+                    </div>
+                    {/*endregion*/}
+
+
+                    {/*region RecargoFueraDelHorario*/}
                     <Disclosure defaultOpen={formData.RecargoFueraDelHorario}
                     >
                         {({ open }) => (
@@ -608,7 +701,7 @@ function Formulario() {
                             >
                                 <div className={styles.ContenedorHijoPrincipal}>
                                     <div className={styles.TituloRecuadro}>
-                                        Recargo fuera del horario
+                                        Recargo Fuera de horario
                                     </div>
 
                                     <input
@@ -624,7 +717,7 @@ function Formulario() {
                                 {formData.RecargoFueraDelHorario && (
                                     <div>
                                         <div className={styles.SubTituloRecuadro}>
-                                           Horas de recargo fuera del horario
+                                            Cuantas horas
                                         </div>
                                         <div
                                             className={`${styles.ContenedorHijoSecundario}`}
@@ -660,6 +753,35 @@ function Formulario() {
                                         </div>
                                     </div>
                                 )}
+                            </div>
+                        )}
+                    </Disclosure>
+                    {/*endregion*/}
+
+
+                    {/*region RecargoPorUrgencia*/}
+                    <Disclosure defaultOpen={formData.ExtraPorUrgencia}
+                    >
+                        {({ open }) => (
+                            <div
+                                className={`${styles.RecuadroPregunta} ${
+                                    open ? styles.RecuadroGrandeActivo : ""
+                                }`}
+                            >
+                                <div className={styles.ContenedorHijoPrincipal}>
+                                    <div className={styles.TituloRecuadro}>
+                                        Extra por urgencia
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        checked={formData.ExtraPorUrgencia}
+                                        className={styles.InputCheckBox}
+                                        name="ExtraPorUrgencia"
+                                        onChange={handleChange}
+
+                                    />
+                                </div>
                             </div>
                         )}
                     </Disclosure>

@@ -150,11 +150,25 @@ export  type FormDataType = {
     CostoDeAlimentoPorPersonaDeUnDia:number;
     //endregion
 
+
+    PrecioConGanancia: number;
+
+
     PrecioBase:number;
     PrecioBaseDeServicios:number;
+    PrecioTrabajadores: number;
+    PrecioExtras: number;
+
+
     ListaDeSeviciosSinPrecio:string[];
+
     MaterialesYProduccionExtras:CosasExtra[];
-    valorServiciosSinValorDichoAun:string;
+    ListaDeServiciosCotizados: string[];
+    ListaDeTrabajadoresCotizados: string[];
+
+    ListaCostosAdministrativos:CosasExtra[];
+
+    ExtraPorUrgencia:boolean;
     RecargoFueraDelHorario:boolean;
     HorasFueraDelHorario:number;
 }
